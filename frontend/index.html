@@ -16,7 +16,18 @@
     </style>
 </head>
 <body>
-    <h1>Cloud Operations Dashboard</h1>
+    <!-- 1. THE GUARD: If no VIP pass, kick to login -->
+    <script>
+        if (!localStorage.getItem('token')) {
+            window.location.href = '/ui/login.html';
+        }
+    </script>
+
+    <!-- 2. HEADER WITH LOGOUT BUTTON -->
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Cloud Operations Dashboard</h1>
+        <button onclick="logout()" style="background: #f38ba8; padding: 10px 20px;">Logout</button>
+    </div>
     
     <div class="card">
         <h2>Add a Service</h2>
@@ -37,6 +48,12 @@
     </div>
 
     <script>
+        // 3. LOGOUT FUNCTION
+        function logout() {
+            localStorage.removeItem('token');
+            window.location.href = '/ui/login.html';
+        }
+
         // Fetch and display Services
         async function loadServices() {
             const res = await fetch('/services/');
