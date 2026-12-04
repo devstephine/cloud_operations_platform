@@ -1,7 +1,9 @@
 #!/bin/bash
-# Simple script to back up the SQLite database
 DATE=$(date +%Y-%m-%d_%H-%M-%S)
 BACKUP_DIR="./backups"
 mkdir -p $BACKUP_DIR
-cp cloud_ops.db "$BACKUP_DIR/cloud_ops_backup_$DATE.db"
-echo "Backup successfully created: $BACKUP_DIR/cloud_ops_backup_$DATE.db"
+BACKUP_FILE="$BACKUP_DIR/cloud_ops_backup_$DATE.db"
+
+# Use Python's sqlite3 module for a safe hot-backup
+python3 -c "import sqlite3; sqlite3.connect('cloud_ops.db').backup(sqlite3.connect('$BACKUP_FILE'))"
+echo "Backup successfully created: $BACKUP_FILE"
